@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A respectful interactive celebration of the 150th birth anniversary of Quaid-e-Azam Muhammad Ali Jinnah, born 25 December 1876.">
+  <meta name="theme-color" content="#063d25">
+  <title>150 Years of Quaid-e-Azam Muhammad Ali Jinnah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#history">Skip to history timeline</a>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <header class="hero" id="top">
+    <div class="hero-fallback" id="heroFallback" aria-hidden="true">
+      <span class="orb orb-one"></span><span class="orb orb-two"></span><span class="orb orb-three"></span>
+      <span class="hero-star">★</span><span class="hero-crescent"></span>
+    </div>
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-label="Celebration video for Quaid-e-Azam's 150th birth anniversary"></video>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <nav class="topbar" aria-label="Page sections">
+      <a class="brand" href="#top" aria-label="Back to top"><span aria-hidden="true">☪</span> Quaid 150</a>
+      <div class="nav-links"><a href="#notes">Notes</a><a href="#cake">Cake</a><a href="#history">History</a><a href="#quiz">Quiz</a><a href="#card">Card</a></div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow reveal">25 December 1876 · 150th Birth Anniversary</p>
+      <h1 class="reveal">Happy Birthday<br><span>Quaid-e-Azam</span><br>150 Years</h1>
+      <p class="hero-subtitle reveal">Muhammad Ali Jinnah — Founder of Pakistan</p>
+      <button class="primary-btn reveal" id="celebrateBtn" type="button">🎉 Tap to Celebrate</button>
+      <p class="sound-note reveal" id="soundNote">Sound starts after you tap.</p>
+    </div>
+    <a class="scroll-cue" href="#notes" aria-label="Scroll to celebration notes">⌄</a>
+  </header>
+  <main>
+    <section class="section notes-section" id="notes" aria-labelledby="notesTitle">
+      <div class="section-heading"><p class="eyebrow">Interactive celebration</p><h2 id="notesTitle">Celebration Note Rain</h2><p>Tap a falling 500, 1000 or 5000 celebration note to flip it. These are original festive designs and are clearly marked “Not real currency”.</p></div>
+      <div class="stage-card"><div class="three-stage" id="notesStage" role="img" aria-label="Animated 3D celebration notes falling and rotating"></div><div class="stage-fallback" data-fallback-for="notesStage">✦ 500 &nbsp; ✦ 1000 &nbsp; ✦ 5000 ✦<br><small>Not real currency</small></div></div>
+    </section>
+    <section class="section cake-section" id="cake" aria-labelledby="cakeTitle">
+      <div class="section-heading"><p class="eyebrow">Make a wish</p><h2 id="cakeTitle">The 150 Cake</h2><p>Tap the cake to blow out the “150” candles and start the fireworks.</p></div>
+      <div class="stage-card"><div class="three-stage" id="cakeStage" role="button" tabindex="0" aria-label="3D birthday cake with 150 candles. Activate to blow out the candles."></div><div class="stage-fallback" data-fallback-for="cakeStage">🎂<br><strong>150</strong></div></div>
+      <button class="secondary-btn" id="relightBtn" type="button" hidden>Relight the candles</button>
+      <p class="status-text" id="cakeStatus" aria-live="polite">The candles are lit.</p>
+    </section>
+    <section class="section history-section" id="history" aria-labelledby="historyTitle">
+      <div class="section-heading"><p class="eyebrow">A life that shaped a nation</p><h2 id="historyTitle">History Timeline</h2></div>
+      <div class="history-layout">
+        <figure class="portrait-card" id="portraitCard">
+          <div class="portrait-fallback" aria-hidden="true"><span>☪</span><strong>Quaid-e-Azam</strong><small>1876–1948</small></div>
+          <img id="quaidPhoto" src="images/quaid.jpg" alt="Historical photograph of Quaid-e-Azam Muhammad Ali Jinnah" loading="lazy">
+          <figcaption>Quaid-e-Azam Muhammad Ali Jinnah</figcaption>
+        </figure>
+        <ol class="timeline">
+          <li class="timeline-item"><span class="year">1876</span><div><h3>Born in Karachi</h3><p>Muhammad Ali Jinnah was born in Karachi on 25 December 1876.</p></div></li>
+          <li class="timeline-item"><span class="year">1896</span><div><h3>Called to the Bar</h3><p>He was called to the bar in London, beginning a distinguished legal career.</p></div></li>
+          <li class="timeline-item"><span class="year">1916</span><div><h3>Lucknow Pact</h3><p>His role in the Lucknow Pact earned praise as an ambassador of Hindu-Muslim unity.</p></div></li>
+          <li class="timeline-item"><span class="year">1940</span><div><h3>Lahore Resolution</h3><p>The Lahore Resolution became a defining milestone in the movement for Pakistan.</p></div></li>
+          <li class="timeline-item"><span class="year">1947</span><div><h3>Pakistan Is Created</h3><p>Pakistan came into being and Quaid-e-Azam became its first Governor-General.</p></div></li>
+          <li class="timeline-item"><span class="year">1948</span><div><h3>11 September</h3><p>Quaid-e-Azam passed away on 11 September 1948.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section quiz-section" id="quiz" aria-labelledby="quizTitle">
+      <div class="section-heading"><p class="eyebrow">Based only on the timeline</p><h2 id="quizTitle">Quaid-e-Azam Quiz</h2><p>Answer all five questions to earn your badge.</p></div>
+      <form class="quiz-card" id="quizForm"><div id="quizQuestions"></div><button class="primary-btn" type="submit">Check My Score</button><button class="secondary-btn" id="quizReset" type="button">Try Again</button><div class="quiz-result" id="quizResult" aria-live="polite"></div></form>
+    </section>
+    <section class="section card-section" id="card" aria-labelledby="cardTitle">
+      <div class="section-heading"><p class="eyebrow">Create and download</p><h2 id="cardTitle">Your Birthday Card</h2><p>Type a name to create an animated card. Nothing is stored online.</p></div>
+      <div class="card-layout">
+        <div class="card-controls"><label for="visitorName">Name on the card</label><input id="visitorName" type="text" maxlength="42" autocomplete="name"><button class="primary-btn" id="downloadCard" type="button">Download Card PNG</button><p class="status-text" id="cardStatus" aria-live="polite">Your preview updates as you type.</p></div>
+        <article class="birthday-card" id="birthdayCard" aria-label="Birthday card preview"><span class="card-star" aria-hidden="true">★</span><p class="card-kicker">150th Birth Anniversary</p><h3>Happy Birthday<br>Quaid-e-Azam</h3><p class="card-years">1876 · 150 Years · 2026</p><p class="card-from">With respect from</p><p class="card-name" id="cardName">Your Name</p><p class="card-motto">Unity · Faith · Discipline</p></article>
+      </div>
+      <canvas id="cardCanvas" width="1200" height="800" hidden></canvas>
+    </section>
+    <section class="section ending-section" id="ending" aria-labelledby="endingTitle">
+      <div class="section-heading"><p class="eyebrow">The guiding principles</p><h2 id="endingTitle">Unity, Faith, Discipline</h2></div>
+      <div class="stage-card flag-card"><div class="three-stage flag-stage" id="flagStage" role="img" aria-label="Animated waving 3D flag of Pakistan"></div><div class="stage-fallback" data-fallback-for="flagStage">☪<br><strong>Unity · Faith · Discipline</strong></div></div>
+      <p class="ending-quote">“Unity, Faith, Discipline.”</p><a class="secondary-btn link-btn" href="#top">Celebrate Again ↑</a>
+    </section>
+  </main>
+  <footer><p>Made with respect for Quaid-e-Azam Muhammad Ali Jinnah · 25 December 1876</p></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
